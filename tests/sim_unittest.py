@@ -247,7 +247,8 @@ class TestSIM(unittest.TestCase):
         test jacobian of band mixing matrix
         @return:
         """
-        phases = [0, 2*np.pi/3 - 0.89243, 4*np.pi/3 + 0.236]
+        # use nonzero phases so exp(i*p) and exp(-i*p) differ for every row
+        phases = [0.3, 2*np.pi/3 - 0.89243, 4*np.pi/3 + 0.236]
         amps = [0.78, 0.876, 0.276]
         m = 0.777
         params = np.array(phases + amps + [m])
